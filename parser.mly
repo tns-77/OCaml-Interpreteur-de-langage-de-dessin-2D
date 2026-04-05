@@ -18,4 +18,24 @@
 %%
 
 main:
-  | EOF { [] }
+  | b = bloc_instructions; EOF { b }
+
+// Un bloc d'instructions
+bloc_instructions :
+  | { [] } /* Mot vide (epsilon) */
+  | i = instruction; POINT_VIRGULE; b = bloc_instructions {i :: b }
+
+// Instructions possibles
+instruction :
+  | BAISSER_PINCEAU
+  | LEVER_PINCEAU
+  | AVANCER; e = expression { Avancer e }
+  | TOURNER; e = expression { Tourner e }
+
+// Expressions mathématiques :
+  | n = NOMBRE { Nombre n }
+  | PAR_G; e = expression; PAR_D { e }
+  | e1 = expression; PLUS; e2 = expression { Op(e1, Add, e2)}
+  | e1 = expression; MOINS; e2 = expression { Op(e1, Sub, e2)} 
+  | e1 = expression; MULT; e2 = expression { Op(e1, Mul, e2)} 
+  | e1 = expression; DIV; e2 = expression { Op(e1, Div, e2)} 
