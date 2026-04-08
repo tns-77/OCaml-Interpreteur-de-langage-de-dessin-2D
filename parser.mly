@@ -27,12 +27,13 @@ bloc_instructions :
 
 // Instructions possibles
 instruction :
-  | BAISSER_PINCEAU
-  | LEVER_PINCEAU
+  | BAISSER_PINCEAU {BaisserPinceau}
+  | LEVER_PINCEAU {LeverPinceau}
   | AVANCER; e = expression { Avancer e }
   | TOURNER; e = expression { Tourner e }
 
 // Expressions mathématiques :
+expression :
   | n = NOMBRE { Nombre n }
   | PAR_G; e = expression; PAR_D { e }
   | e1 = expression; PLUS; e2 = expression { Op(e1, Add, e2)}
