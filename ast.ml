@@ -1,3 +1,12 @@
+type couleur =
+  | Noir
+  | Rouge
+  | Bleu
+  | Vert
+  | Jaune
+  | Hex of string
+
+
 type operateur = 
   | Add
   | Sub
@@ -13,5 +22,7 @@ type instruction =
   | LeverPinceau
   | Avancer of expression
   | Tourner of expression
+  | CouleurPinceau of couleur
+  | LargeurPinceau of expression
 
 type programme = instruction list

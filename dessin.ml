@@ -43,6 +43,9 @@ let rec dessine (instructions : instruction list) =
     | Tourner(e) :: reste -> 
         angle := !angle +. float_of_int (evaluate e); 
         dessine reste
+    (* Lignes que j'ai rajouté juste pour les tests *)
+    (* | CouleurPinceau _ :: reste -> dessine reste
+    | LargeurPinceau _ :: reste -> dessine reste *)
 
 (* Fonction principale : lie le Lexer, le Parser et le Dessin  *)
 let interpreter filename =
