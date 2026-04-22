@@ -9,6 +9,11 @@
 %token PLUS MOINS MULT DIV
 %token PAR_G PAR_D /* Pour les parenthèses */
 
+%token COULEUR_PINCEAU LARGEUR_PINCEAU
+%token NOIR ROUGE BLEU VERT JAUNE
+
+%token <string> HEXCODE
+
 /* Priorités mathématiques*/
 %left PLUS MOINS
 %left MULT DIV
@@ -26,11 +31,22 @@ bloc_instructions :
   | i = instruction; POINT_VIRGULE; b = bloc_instructions {i :: b }
 
 // Instructions possibles
+
+couleur:
+  | NOIR  { Noir }
+  | ROUGE { Rouge }
+  | BLEU  { Bleu }
+  | VERT  { Vert }
+  | JAUNE { Jaune }
+  | h = HEXCODE { Hex h }
+
 instruction :
   | BAISSER_PINCEAU {BaisserPinceau}
   | LEVER_PINCEAU {LeverPinceau}
   | AVANCER; e = expression { Avancer e }
   | TOURNER; e = expression { Tourner e }
+  | COULEUR_PINCEAU; c = couleur { CouleurPinceau c }
+  | LARGEUR_PINCEAU; e = expression { LargeurPinceau e }
 
 // Expressions mathématiques :
 expression :
