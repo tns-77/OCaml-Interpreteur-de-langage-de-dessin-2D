@@ -1,3 +1,12 @@
+type couleur =
+  | Noir
+  | Rouge
+  | Bleu
+  | Vert
+  | Jaune
+  | Hex of string
+
+
 type operateur = 
   | Add
   | Sub
