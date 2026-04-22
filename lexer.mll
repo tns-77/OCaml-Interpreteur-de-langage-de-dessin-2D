@@ -6,13 +6,23 @@
 let chiffre = ['0'-'9']
 let nombre = '-'? chiffre+
 let espace = [' ' '\t' '\r' '\n']
+let hexchar = ['0'-'9' 'a'-'f' 'A'-'F']
+let hexcode = hexchar+
 
 rule token = parse
   | espace+   {token lexbuf} (* On ignore les espaces *)
-  | "BaisserPinceau" { BAISSER_PINCEAU }
-  | "LeverPinceau" { LEVER_PINCEAU }
+  | "BaisserPinceau" | "Baisser Pinceau" { BAISSER_PINCEAU }
+  | "LeverPinceau" |"Lever Pinceau" { LEVER_PINCEAU }
   | "Avancer" {AVANCER}
   | "Tourner" {TOURNER}
+  | "CouleurPinceau" | "Couleur Pinceau" { COULEUR_PINCEAU }
+  | "Largeur Pinceau" | "LargeurPinceau" { LARGEUR_PINCEAU }
+  | "noir"           { NOIR }
+  | "rouge"          { ROUGE }
+  | "bleu"           { BLEU }
+  | "vert"           { VERT }
+  | "jaune"          { JAUNE }
+  | hexcode as h     { HEXCODE h }
   | ";" {POINT_VIRGULE}
   | "+" {PLUS}
   | "-" {MOINS}
