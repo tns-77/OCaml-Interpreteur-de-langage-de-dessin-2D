@@ -16,6 +16,14 @@ let rec evaluate = function
         if v2 <> 0 then (evaluate e1) / v2 
         else failwith "Erreur d'exécution : division par zéro !"
 
+let color_of_ast = function
+    | Ast.Noir -> Graphics.black
+    | Ast.Rouge -> Graphics.red
+    | Ast.Bleu -> Graphics.blue
+    | Ast.Vert -> Graphics.green
+    | Ast.Jaune -> Graphics.yellow
+    | Ast.Hexcode(s) -> int_of_string("0x" ^ s)
+
 (* Interpréteur de l'AST : transforme les instructions en commandes Graphics [cite: 371-376] *)
 let rec dessine (instructions : instruction list) =
     match instructions with
@@ -43,9 +51,17 @@ let rec dessine (instructions : instruction list) =
     | Tourner(e) :: reste -> 
         angle := !angle +. float_of_int (evaluate e); 
         dessine reste
-    (* Lignes que j'ai rajouté juste pour les tests *)
-    (* | CouleurPinceau _ :: reste -> dessine reste
-    | LargeurPinceau _ :: reste -> dessine reste *)
+    | CouleurPinceau(c) :: reste ->
+        let color = color_of_ast c in
+        set_color color;
+        dessine reste
+    | LargeurPinceau(w) :: reste ->
+        let width = evaluate w in
+        if width < 1 then
+            failwith "Erreur : la largeur du pinceau est trop petite !"
+        else
+            (set_line_width width;
+            dessine reste)
 
 (* Fonction principale : lie le Lexer, le Parser et le Dessin  *)
 let interpreter filename =
@@ -58,6 +74,8 @@ let interpreter filename =
         (* 2. Initialisation de la fenêtre graphique [cite: 233] *)
         open_graph " 800x800";
         set_window_title "Projet GAS - Phase 1";
+        set_line_width 1;
+        set_color black;
         moveto 400 400; (* Placé au centre *)
         
         (* 3. Lancement de l'interpréteur *)
