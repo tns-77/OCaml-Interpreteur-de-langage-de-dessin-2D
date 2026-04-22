@@ -17,6 +17,14 @@ type expression =
   | Nombre of int
   | Op of expression * operateur * expression
 
+type couleur =
+  | Noir
+  | Rouge
+  | Bleu
+  | Vert
+  | Jaune
+  | Hexcode of string
+
 type instruction = 
   | BaisserPinceau
   | LeverPinceau
