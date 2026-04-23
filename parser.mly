@@ -14,6 +14,9 @@
 
 %token <string> HEXCODE
 
+%token VAR EGAL
+%token <string> IDENT
+
 /* Priorités mathématiques*/
 %left PLUS MOINS
 %left MULT DIV
@@ -38,7 +41,7 @@ couleur:
   | BLEU  { Bleu }
   | VERT  { Vert }
   | JAUNE { Jaune }
-  | h = HEXCODE { Hex h }
+  | h = HEXCODE { Hexcode h }
 
 instruction :
   | BAISSER_PINCEAU {BaisserPinceau}
@@ -47,10 +50,14 @@ instruction :
   | TOURNER; e = expression { Tourner e }
   | COULEUR_PINCEAU; c = couleur { CouleurPinceau c }
   | LARGEUR_PINCEAU; e = expression { LargeurPinceau e }
+  | VAR; i = IDENT { DeclVar i }
+  | VAR; i = IDENT; EGAL; e = expression { DeclInitVar(i, e) }
+  | i = IDENT; EGAL; e = expression { Affectation(i, e) }
 
 // Expressions mathématiques :
 expression :
   | n = NOMBRE { Nombre n }
+  | i = IDENT { Variable i }
   | PAR_G; e = expression; PAR_D { e }
   | e1 = expression; PLUS; e2 = expression { Op(e1, Add, e2)}
   | e1 = expression; MOINS; e2 = expression { Op(e1, Sub, e2)} 
