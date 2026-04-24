@@ -18,6 +18,17 @@ type expression =
   | Op of expression * operateur * expression
   | Variable of string
 
+(* Les conditions *)
+type comparateur = Eq | Neq | Lt | Le | Gt | Ge
+type op_bool = And | Or
+
+type condition =
+  | Vrai
+  | Faux
+  | Non of condition
+  | OpBool of condition * op_bool * condition
+  | Comp of expression * comparateur * expression
+
 type instruction = 
   | BaisserPinceau
   | LeverPinceau
@@ -28,5 +39,10 @@ type instruction =
   | DeclVar of string                     (* Var id *)
   | DeclInitVar of string * expression    (* Var id = expression *)
   | Affectation of string * expression    (* id = expression *)
+  | Si of condition * instruction
+  | SiSinon of condition * instruction * instruction
+  | TantQue of condition * instruction
+  | Repeter of expression * instruction
+  | Bloc of instruction list (* Pour gérer 'Debut ... Fin' *)
 
 type programme = instruction list
