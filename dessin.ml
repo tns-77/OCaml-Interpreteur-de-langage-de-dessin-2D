@@ -15,6 +15,7 @@ let rec evaluate = function
         | None -> failwith ("Erreur : la variable " ^ s ^ " n'a pas été déclarée !")
         | Some None -> failwith ("Erreur : la variable " ^ s ^ " n'a pas été intialisée !")
         | Some (Some v) -> v
+    end
     | Op(e1, Add, e2) -> (evaluate e1) + (evaluate e2)
     | Op(e1, Sub, e2) -> (evaluate e1) - (evaluate e2)
     | Op(e1, Mul, e2) -> (evaluate e1) * (evaluate e2)
@@ -87,7 +88,7 @@ let rec dessine (instructions : instruction list) =
             failwith ("Erreur : la variable " ^ id ^ " n'a pas été déclarée !")
         else
             let v = evaluate e in
-            (Hashtbl.remplace env id (Some v);
+            (Hashtbl.replace env id (Some v);
             dessine reste)
 
 (* Fonction principale : lie le Lexer, le Parser et le Dessin  *)
