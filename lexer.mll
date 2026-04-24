@@ -9,6 +9,8 @@ let espace = [' ' '\t' '\r' '\n']
 let hexchar = ['0'-'9' 'a'-'f' 'A'-'F']
 let hexcode = hexchar+
 
+let id = ['a'-'z' 'A'-'Z'] ['a'-'z' 'A'-'Z' '0'-'9']*
+
 rule token = parse
   | espace+   {token lexbuf} (* On ignore les espaces *)
   | "BaisserPinceau" | "Baisser Pinceau" { BAISSER_PINCEAU }
@@ -23,6 +25,9 @@ rule token = parse
   | "vert"           { VERT }
   | "jaune"          { JAUNE }
   | hexcode as h     { HEXCODE h }
+  | "Var"            { VAR }
+  | id as nom        { IDENT nom }
+  | "="              { EGAL }
   | ";" {POINT_VIRGULE}
   | "+" {PLUS}
   | "-" {MOINS}

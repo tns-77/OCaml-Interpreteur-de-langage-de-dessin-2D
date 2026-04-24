@@ -5,9 +5,17 @@ open Graphics
 let dessiner = ref false
 let angle = ref 90.0 (* Initialisé à 90° pour pointer vers le Nord [cite: 233] *)
 
+let env = Hashtbl.create 17
+
 (* Évaluation des expressions mathématiques [cite: 367-370] *)
 let rec evaluate = function
     | Nombre i -> i
+    | Variable s ->
+        begin match Hashtbl.find_opt env s with
+        | None -> failwith ("Erreur : la variable " ^ s ^ " n'a pas été déclarée !")
+        | Some None -> failwith ("Erreur : la variable " ^ s ^ " n'a pas été intialisée !")
+        | Some (Some v) -> v
+    end
     | Op(e1, Add, e2) -> (evaluate e1) + (evaluate e2)
     | Op(e1, Sub, e2) -> (evaluate e1) - (evaluate e2)
     | Op(e1, Mul, e2) -> (evaluate e1) * (evaluate e2)
@@ -61,6 +69,26 @@ let rec dessine (instructions : instruction list) =
             failwith "Erreur : la largeur du pinceau est trop petite !"
         else
             (set_line_width width;
+            dessine reste)
+    | DeclVar(id) :: reste ->
+        if Hashtbl.mem env id then
+            failwith ("Erreur : la variable " ^ id ^ " a déjà été déclarée !")
+        else
+            (Hashtbl.add env id None;
+            dessine reste)
+    | DeclInitVar(id, e) :: reste ->
+        if Hashtbl.mem env id then
+            failwith ("Erreur : la variable " ^ id ^ " a déjà été déclarée !")
+        else
+            let v = evaluate e in
+            (Hashtbl.add env id (Some v);
+            dessine reste)
+    | Affectation(id, e) :: reste ->
+        if not(Hashtbl.mem env id) then
+            failwith ("Erreur : la variable " ^ id ^ " n'a pas été déclarée !")
+        else
+            let v = evaluate e in
+            (Hashtbl.replace env id (Some v);
             dessine reste)
 
 (* Fonction principale : lie le Lexer, le Parser et le Dessin  *)
