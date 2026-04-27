@@ -24,6 +24,27 @@ let rec evaluate = function
         if v2 <> 0 then (evaluate e1) / v2 
         else failwith "Erreur d'exécution : division par zéro !"
 
+let rec eval_cond = function
+    | Vrai -> true
+    | Faux -> false
+    | Non c -> not (eval_cond c)
+    | OpBool(c1, op_bool, c2) ->
+        let b1 = eval_cond c1 in
+        let b2 = eval_cond c2 in
+        (match op_bool with
+        | And -> b1 && b2
+        | Or -> b1 || b2)
+    | Comp(e1, comparateur, e2) ->
+        let v1 = evaluate e1 in
+        let v2 = evaluate e2 in
+        (match comparateur with
+        | Eq -> v1 = v2
+        | Neq -> v1 <> v2
+        | Lt -> v1 < v2
+        | Le -> v1 <= v2
+        | Gt -> v1 > v2
+        | Ge -> v1 >= v2)
+
 let color_of_ast = function
     | Ast.Noir -> Graphics.black
     | Ast.Rouge -> Graphics.red
@@ -36,6 +57,8 @@ let color_of_ast = function
 let rec dessine (instructions : instruction list) =
     match instructions with
     | [] -> ()
+    | Bloc(liste) :: reste ->
+        dessine (liste @ reste)
     | BaisserPinceau :: reste -> 
         dessiner := true; 
         dessine reste
@@ -90,6 +113,23 @@ let rec dessine (instructions : instruction list) =
             let v = evaluate e in
             (Hashtbl.replace env id (Some v);
             dessine reste)
+    | Si(c, i) :: reste ->
+        let b = eval_cond c in
+        if b then dessine (i::reste)
+        else dessine reste
+    | SiSinon(c, i1, i2) :: reste ->
+        let b = eval_cond c in
+        if b then dessine (i1::reste)
+        else dessine (i2::reste)
+    | TantQue(c, i) :: reste ->
+        let b = eval_cond c in
+        if b then dessine (i::TantQue(c, i)::reste)
+        else dessine reste
+    | Repeter(e, i) :: reste ->
+        let v = evaluate e in
+        let rec repeat n acc =
+            if n <= 0 then acc else repeat (n-1) (i::acc)
+        in dessine (repeat v reste)
 
 (* Fonction principale : lie le Lexer, le Parser et le Dessin  *)
 let interpreter filename =
