@@ -26,6 +26,26 @@ rule token = parse
   | "jaune"          { JAUNE }
   | hexcode as h     { HEXCODE h }
   | "Var"            { VAR }
+  | "Si"             { SI }
+  | "Alors"          { ALORS }
+  | "Sinon"          { SINON }
+  | "Tant que"       { TANT_QUE }
+  | "Faire"          { FAIRE }
+  | "Repeter"        { REPETER }
+  | "Fois"           { FOIS }
+  | "Debut"          { DEBUT }
+  | "Fin"            { FIN }
+  | "vrai"           { VRAI }
+  | "faux"           { FAUX }
+  | "=="             { EQ }
+  | "!="             { NEQ }
+  | "<="             { LE }
+  | ">="             { GE }
+  | "<"              { LT }
+  | ">"              { GT }
+  | "&&"             { AND }
+  | "||"             { OR }
+  | "!"              { NOT }
   | id as nom        { IDENT nom }
   | "="              { EGAL }
   | ";" {POINT_VIRGULE}
