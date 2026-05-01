@@ -46,6 +46,7 @@ rule token = parse
   | "&&"             { AND }
   | "||"             { OR }
   | "!"              { NOT }
+  | "Aleatoire"      { ALEATOIRE }
   | id as nom        { IDENT nom }
   | "="              { EGAL }
   | ";" {POINT_VIRGULE}
