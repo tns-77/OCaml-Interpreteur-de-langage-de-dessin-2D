@@ -7,6 +7,8 @@ let angle = ref 90.0 (* Initialisé à 90° pour pointer vers le Nord [cite: 233
 
 let env = Hashtbl.create 17
 
+let () = Random.self_init()
+
 (* Évaluation des expressions mathématiques [cite: 367-370] *)
 let rec evaluate = function
     | Nombre i -> i
@@ -23,6 +25,11 @@ let rec evaluate = function
         let v2 = evaluate e2 in
         if v2 <> 0 then (evaluate e1) / v2 
         else failwith "Erreur d'exécution : division par zéro !"
+    | Neg(e) -> - (evaluate e)
+    | Aleatoire(e) ->
+        let v = evaluate e in
+        if v <= 0 then 0
+        else Random.int v
 
 let rec eval_cond = function
     | Vrai -> true
