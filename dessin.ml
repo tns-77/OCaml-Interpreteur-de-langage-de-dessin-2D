@@ -23,6 +23,8 @@ let rec evaluate = function
         let v2 = evaluate e2 in
         if v2 <> 0 then (evaluate e1) / v2 
         else failwith "Erreur d'exécution : division par zéro !"
+    | Neg e -> - (evaluate e)
+    | Aleatoire e -> Random.int (evaluate e)
 
 let rec eval_cond = function
     | Vrai -> true

@@ -21,6 +21,8 @@
 %token VRAI FAUX
 %token EQ NEQ LT LE GT GE AND OR NOT
 
+%token ALEATOIRE
+
 /* Priorités pour résoudre le conflit du if/else (Dangling else) */
 %nonassoc ALORS
 %nonassoc SINON
@@ -33,6 +35,7 @@
 /* Priorités mathématiques*/
 %left PLUS MOINS
 %left MULT DIV
+%nonassoc UMINUS /* Priorité maximale pour le moins unaire */
 
 %start<Ast.programme> main
 
@@ -96,3 +99,5 @@ expression :
   | e1 = expression; MOINS; e2 = expression { Op(e1, Sub, e2)} 
   | e1 = expression; MULT; e2 = expression { Op(e1, Mul, e2)} 
   | e1 = expression; DIV; e2 = expression { Op(e1, Div, e2)} 
+  | MOINS; e = expression %prec UMINUS { Neg e }
+  | ALEATOIRE; e = expression %prec UMINUS { Aleatoire e }

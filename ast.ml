@@ -17,6 +17,8 @@ type expression =
   | Nombre of int
   | Op of expression * operateur * expression
   | Variable of string
+  | Neg of expression          (* Pour le moins unaire, ex: -5 *)
+  | Aleatoire of expression    (* Pour l'aléatoire, ex: Aleatoire 100 *)
 
 (* Les conditions *)
 type comparateur = Eq | Neq | Lt | Le | Gt | Ge
